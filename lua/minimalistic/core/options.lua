@@ -1,3 +1,14 @@
+if vim.fn.has("persistent_undo") == 1 then
+    local target_path = vim.fn.expand("~/.filter_nvim/undo")
+
+    if vim.fn.isdirectory(target_path) == 0 then
+        vim.fn.mkdir(target_path, "p")
+    end
+
+    vim.opt.undodir = target_path
+    vim.opt.undofile = true
+end
+
 vim.cmd("let g:netrw_liststyle = 3")
 
 local opt = vim.opt
@@ -40,29 +51,29 @@ opt.splitbelow = true -- split horizontal window to the bottom
 
 -- Appearance of diagnostics
 vim.diagnostic.config({
-	virtual_text = {
-		prefix = "●",
-		-- Add a custom format function to show error codes
-		format = function(diagnostic)
-			local code = diagnostic.code and string.format("[%s]", diagnostic.code) or ""
-			return string.format("%s %s", code, diagnostic.message)
-		end,
-	},
-	underline = true,
-	update_in_insert = true,
-	float = {
-		source = true, -- Or "if_many"
-	},
-	signs = {
-		text = {
-			[vim.diagnostic.severity.ERROR] = " ",
-			[vim.diagnostic.severity.WARN] = " ",
-			[vim.diagnostic.severity.INFO] = " ",
-			[vim.diagnostic.severity.HINT] = " ",
-		},
-	},
-	-- Make diagnostic background transparent
-	on_ready = function()
-		vim.cmd("highlight DiagnosticVirtualText guibg=NONE")
-	end,
+    virtual_text = {
+        prefix = "●",
+        -- Add a custom format function to show error codes
+        format = function(diagnostic)
+            local code = diagnostic.code and string.format("[%s]", diagnostic.code) or ""
+            return string.format("%s %s", code, diagnostic.message)
+        end,
+    },
+    underline = true,
+    update_in_insert = true,
+    float = {
+        source = true, -- Or "if_many"
+    },
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = " ",
+            [vim.diagnostic.severity.WARN] = " ",
+            [vim.diagnostic.severity.INFO] = " ",
+            [vim.diagnostic.severity.HINT] = " ",
+        },
+    },
+    -- Make diagnostic background transparent
+    on_ready = function()
+        vim.cmd("highlight DiagnosticVirtualText guibg=NONE")
+    end,
 })

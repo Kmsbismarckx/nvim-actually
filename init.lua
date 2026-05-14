@@ -1,2 +1,2 @@
-require("bismarckx.core")
-require("bismarckx.lazy")
+require("minimalistic.core")
+require("minimalistic.lazy")
